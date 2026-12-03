@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Providence Homoeopathy Care — Booking &amp; Doctor Rx Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+    }
+    .font-serif-clinic {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #doctorWorkspace {
+        display: block !important;
+      }
+      #rxTabContent {
+        display: block !important;
+      }
+      #rxSheet {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        padding: 16px 20px !important;
+        width: 100% !important;
+        min-height: 270mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      #rxSheet.a5-mode {
+        max-width: 148mm !important;
+        min-height: 195mm !important;
+        margin: 0 auto !important;
+        font-size: 11px !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="no-print bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+          ℞
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">Divine Providence Homoeopathy Care</h1>
+          <p class="text-[11px] text-slate-300 truncate">Consultation &amp; Admission Booking • Doctor Rx Portal</p>
+        </div>
+      </div>
+
+      <!-- Portal Mode Switcher -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <div class="inline-flex rounded-lg bg-slate-800 p-0.5 border border-slate-700">
+          <button id="navPublicBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-400 text-slate-900 transition">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+            <span>Public Booking</span>
+          </button>
+          <button id="navDoctorBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-200 hover:text-white transition">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Doctor Rx Portal</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PUBLIC PORTAL: CONSULTATION & ADMISSION BOOKING ==================== -->
+  <section id="publicPortal" class="no-print flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5">
+
+    <!-- Clinic Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30">
+            <i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i>
+            <span>Open for Public Booking</span>
+          </span>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            <span>Today's Tokens Issued: <strong id="pubTodayTokens">0</strong></span>
+          </span>
+        </div>
+        <h2 id="pubClinicName" class="font-serif-clinic text-xl sm:text-2xl font-bold tracking-wide text-white">
+          Divine Providence Homoeopathy Care
+        </h2>
+        <p id="pubTagline" class="text-xs sm:text-sm italic text-emerald-200">"Best choice for your safest cure"</p>
+        <p class="text-xs text-slate-300 pt-1">
+          <strong id="pubDoctorName" class="text-white">Dr. R. John Alex Ranjith</strong> • <span id="pubDoctorQual">B.H.M.S, D.YOGA</span> (<span id="pubDoctorTitle">Homoeopathic Physician</span>)
+        </p>
+      </div>
+      <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10 text-xs space-y-1.5 md:max-w-xs shrink-0">
+        <p class="flex items-start gap-2 text-slate-200">
+          <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+          <span id="pubAddress">B3, SS Plaza, Cheranmahadevi Road, Kodieshvaran Nagar, (Near Petrol Bunk) Tirunelveli - 627 004.</span>
+        </p>
+        <p class="flex items-center gap-2 text-slate-200">
+          <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span id="pubPhone">7373373527</span>
+        </p>
+        <p class="flex items-center gap-2 text-slate-200">
+          <i data-lucide="mail" class="w-4 h-4 text-sky-400 shrink-0"></i>
+          <span id="pubEmail" class="break-all">drjohnalexranjith6151@gmail.com</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Booking Form & Info Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Booking Form -->
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Book Consultation or Admission</h3>
+            <p class="text-xs text-slate-500">Fill in patient details to receive an instant Token Number and send via WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Booking Type Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-2">Service Type *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" data-booking-type="Consultation (Clinic Visit)" class="booking-type-btn px-3 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-xs font-semibold text-left transition">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="stethoscope" class="w-4 h-4 text-emerald-700"></i>
+                <span>Consultation</span>
+              </div>
+              <p class="text-[11px] font-normal text-emerald-700 mt-0.5">In-clinic OPD visit</p>
+            </button>
+            <button type="button" data-booking-type="Online Consultation" class="booking-type-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold text-left transition">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="video" class="w-4 h-4 text-slate-500"></i>
+                <span>Online Consult</span>
+              </div>
+              <p class="text-[11px] font-normal text-slate-500 mt-0.5">Phone / WhatsApp</p>
+            </button>
+            <button type="button" data-booking-type="Admission / Inpatient Care" class="booking-type-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold text-left transition">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="bed-double" class="w-4 h-4 text-slate-500"></i>
+                <span>Admission</span>
+              </div>
+              <p class="text-[11px] font-normal text-slate-500 mt-0.5">Inpatient care request</p>
+            </button>
+          </div>
+        </div>
+
+        <form id="bookingForm" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkName">Patient Full Name *</label>
+              <input id="bkName" type="text" required placeholder="Enter patient name" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkAge">Age *</label>
+              <input id="bkAge" type="text" required placeholder="e.g. 32 Yrs" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkGender">Gender</label>
+              <select id="bkGender" class="w-full px-2.5 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Child">Child</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkPhone">Mobile / WhatsApp *</label>
+              <input id="bkPhone" type="tel" required placeholder="10-digit mobile" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkDate">Preferred Date *</label>
+              <input id="bkDate" type="date" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkSlot">Preferred Slot</label>
+              <select id="bkSlot" class="w-full px-2.5 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="Morning (9:30 AM – 1:00 PM)">Morning (9:30 AM – 1:00 PM)</option>
+                <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00 PM – 8:30 PM)</option>
+                <option value="Any Available Slot">Any Available Slot</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-12">
+              <label class="block text-xs font-medium text-slate-600 mb-1" for="bkReason">Health Concern / Symptoms / Admission Reason *</label>
+              <textarea id="bkReason" rows="3" required placeholder="Briefly describe symptoms or reason for consultation/admission..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <p class="text-[11px] text-slate-500">
+              <i data-lucide="lock" class="w-3 h-3 inline mr-0.5"></i>
+              Prescriptions are issued exclusively by the doctor after consultation.
+            </p>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Submit Booking Request</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Booking Confirmation Box -->
+        <div id="bookingConfirmBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="bkConfirmToken" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-700 text-white">Token #01</span>
+                <p class="text-xs font-bold text-emerald-900">Booking Recorded (<span id="bkConfirmId">BK-001</span>)</p>
+              </div>
+              <p id="bkConfirmSummary" class="text-xs text-emerald-800 mt-1.5"></p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a id="bkWaSendLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>Send Booking on WhatsApp</span>
+            </a>
+            <button id="btnBookAnother" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-white hover:bg-slate-50 text-slate-700 border border-slate-300">
+              <span>Book Another</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Info Sidebar -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">How Booking Works</h4>
+          <ol class="space-y-2.5 text-xs text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+              <span>Choose <strong>Consultation</strong>, <strong>Online Consult</strong>, or <strong>Admission</strong> and fill in patient details.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+              <span>Receive your <strong>Token Number</strong> and tap <strong>Send Booking on WhatsApp</strong> to notify the clinic.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center shrink-0 text-[11px]">3</span>
+              <span>After evaluation, <strong>Dr. R. John Alex Ranjith</strong> issues your digital prescription via WhatsApp or print.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+          <div class="flex items-center gap-2 text-amber-900">
+            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+            <h4 class="text-xs font-bold">Doctor Access Only</h4>
+          </div>
+          <p class="text-xs text-amber-900/90 leading-relaxed">
+            Creating, printing, or sharing medical prescriptions is restricted to the attending physician via the PIN-protected <strong>Doctor Rx Portal</strong>.
+          </p>
+          <button id="btnGoDoctorFromCard" type="button" class="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            <span>Doctor Login</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== DOCTOR PORTAL (PIN LOCK + WORKSPACE) ==================== -->
+  <section id="doctorPortal" class="hidden flex-1 flex flex-col">
+
+    <!-- Doctor PIN Lock Screen -->
+    <div id="doctorLockScreen" class="no-print flex-1 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg max-w-sm w-full p-6 space-y-4 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto shadow-sm">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Doctor-Only Prescription Access</h2>
+          <p class="text-xs text-slate-500 mt-1">Enter the clinic PIN to access the Prescription Pad &amp; Patient Bookings.</p>
+        </div>
+        <form id="pinForm" class="space-y-3 text-left">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1" for="doctorPinInput">Doctor PIN</label>
+            <input id="doctorPinInput" type="password" inputmode="numeric" maxlength="12" placeholder="Enter PIN" class="w-full px-3 py-2.5 text-center text-base tracking-widest rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <p id="pinError" class="hidden text-xs text-rose-600 font-medium text-center">Incorrect PIN. Please try again.</p>
+          <button type="submit" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+            Unlock Doctor Portal
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-400">
+          Default PIN: <strong class="text-slate-600">1994</strong> (changeable in Clinic &amp; PIN)
+        </p>
+      </div>
+    </div>
+
+    <!-- Unlocked Doctor Workspace -->
+    <div id="doctorWorkspace" class="hidden flex-1 flex flex-col">
+
+      <!-- Doctor Sub-Toolbar -->
+      <div class="no-print bg-white border-b border-slate-200 px-3 sm:px-6 py-2">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="docTabRx" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">
+              <span>℞ Prescription Pad</span>
+            </button>
+            <button id="docTabBookings" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+              <span>Bookings (<span id="bookingsCount">0</span>)</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btnNewRx" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
+              <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+              <span>New Rx</span>
+            </button>
+            <button id="btnHistory" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
+              <i data-lucide="history" class="w-3.5 h-3.5"></i>
+              <span>History (<span id="historyCount">0</span>)</span>
+            </button>
+            <button id="btnSettings" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Clinic &amp; PIN</span>
+            </button>
+            <button id="btnWhatsAppTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+              <span>WhatsApp</span>
+            </button>
+            <button id="btnPrintTop" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-900 shadow-sm transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print</span>
+            </button>
+            <button id="btnLockDoctor" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Lock</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: Prescription Pad -->
+      <div id="rxTabContent" class="flex-1 flex flex-col">
+        <!-- Mobile View Switcher -->
+        <div class="no-print lg:hidden bg-white border-b border-slate-200 px-3 py-2 flex gap-2">
+          <button id="tabEditor" type="button" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white transition">
+            Edit Prescription
+          </button>
+          <button id="tabPreview" type="button" class="flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Print &amp; Share Preview
+          </button>
+        </div>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <!-- LEFT COLUMN: Prescription Editor -->
+          <section id="editorPanel" class="no-print lg:col-span-6 space-y-4">
+
+            <!-- Condition Templates Bar -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+                  <span>Quick Condition Presets</span>
+                </span>
+                <button id="btnLoadSample" type="button" class="text-[11px] font-medium text-emerald-700 hover:text-emerald-800 underline underline-offset-2">
+                  Load Sample
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-preset="rhinitis" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 transition">Allergic Rhinitis</button>
+                <button type="button" data-preset="fever" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 transition">Acute Fever / Cold</button>
+                <button type="button" data-preset="gastritis" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">Gastritis / Acidity</button>
+                <button type="button" data-preset="joint" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200 transition">Joint / Back Pain</button>
+              </div>
+            </div>
+
+            <!-- Patient & Visit Details -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+              <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                <i data-lucide="user-round" class="w-4 h-4 text-emerald-700"></i>
+                <h2 class="text-sm font-semibold text-slate-800">Patient &amp; Consultation Details</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-6">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="patientName">Patient Name *</label>
+                  <input id="patientName" type="text" placeholder="e.g. Rajesh Kumar" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="patientAge">Age</label>
+                  <input id="patientAge" type="text" placeholder="e.g. 34 Yrs" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="patientGender">Gender</label>
+                  <select id="patientGender" class="w-full px-2.5 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Child">Child</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-5">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="patientPhone">WhatsApp Mobile (+91)</label>
+                  <input id="patientPhone" type="tel" placeholder="10-digit mobile number" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="rxDate">Date</label>
+                  <input id="rxDate" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="rxNumber">Rx No.</label>
+                  <input id="rxNumber" type="text" placeholder="RX-001" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+
+                <div class="sm:col-span-6">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="complaints">Chief Complaints / Symptoms</label>
+                  <input id="complaints" type="text" placeholder="e.g. Recurrent allergic rhinitis, sneezing" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="sm:col-span-6">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="diagnosis">Diagnosis / Case Notes</label>
+                  <input id="diagnosis" type="text" placeholder="e.g. Allergic Rhinitis (Constitutional)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+
+                <div class="sm:col-span-12">
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="vitals">Vitals (Optional)</label>
+                  <input id="vitals" type="text" placeholder="e.g. BP: 120/80 mmHg | Pulse: 76/min | Temp: 98.4°F | Wt: 68 kg" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Medicines / Remedies -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">℞</span>
+                  <h2 class="text-sm font-semibold text-slate-800">Medicines &amp; Remedies</h2>
+                </div>
+                <button id="btnAddMedicine" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Add Medicine</span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] text-slate-500 mr-1">Quick add:</span>
+                <button type="button" data-quick-med="Arsenicum Album|30C|Globules|4 Pills|TDS (3x/day)|Before Food|7 Days" class="quick-med-btn px-2 py-0.5 rounded-full text-[11px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">Arsenicum Alb 30C</button>
+                <button type="button" data-quick-med="Nux Vomica|200C|Globules|4 Pills|HS (Bedtime)|After Food|7 Days" class="quick-med-btn px-2 py-0.5 rounded-full text-[11px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">Nux Vomica 200C</button>
+                <button type="button" data-quick-med="Belladonna|30C|Dilution|5 Drops in water|TDS (3x/day)|Before Food|5 Days" class="quick-med-btn px-2 py-0.5 rounded-full text-[11px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">Belladonna 30C</button>
+                <button type="button" data-quick-med="Rhus Tox|200C|Globules|4 Pills|BD (2x/day)|Before Food|10 Days" class="quick-med-btn px-2 py-0.5 rounded-full text-[11px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">Rhus Tox 200C</button>
+                <button type="button" data-quick-med="Calcarea Phos|6X|Biochemic Tabs|4 Tabs|TDS (3x/day)|After Food|15 Days" class="quick-med-btn px-2 py-0.5 rounded-full text-[11px] bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 transition">Calc Phos 6X</button>
+              </div>
+
+              <div id="medicinesList" class="space-y-3"></div>
+            </div>
+
+            <!-- Advice, Billing & Follow-up -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3.5">
+              <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-700"></i>
+                <h2 class="text-sm font-semibold text-slate-800">Advice, Fee Receipt &amp; Follow-Up</h2>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-advice="Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine." class="advice-chip px-2 py-1 rounded-md text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">+ Homoeopathy Diet Rule</button>
+                <button type="button" data-advice="Drink plenty of lukewarm water and take adequate rest." class="advice-chip px-2 py-1 rounded-md text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">+ Hydration &amp; Rest</button>
+                <button type="button" data-advice="Do not touch pills with bare hands; use bottle cap." class="advice-chip px-2 py-1 rounded-md text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">+ Cap Handling</button>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-medium text-slate-600 mb-1" for="adviceText">Instructions / Advice</label>
+                <textarea id="adviceText" rows="3" placeholder="Diet precautions, lifestyle advice, or investigation notes..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+
+              <!-- Optional Fee / Receipt Section -->
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-slate-700">Fee Receipt (Optional)</span>
+                  <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                    <input id="showFeeOnPrint" type="checkbox" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+                    <span>Show on Print &amp; WhatsApp</span>
+                  </label>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-medium text-slate-500 mb-0.5" for="consultFee">Consult Fee (₹)</label>
+                    <input id="consultFee" type="number" min="0" placeholder="200" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-medium text-slate-500 mb-0.5" for="medFee">Medicine Fee (₹)</label>
+                    <input id="medFee" type="number" min="0" placeholder="150" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-medium text-slate-500 mb-0.5" for="payMode">Payment</label>
+                    <select id="payMode" class="w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 bg-white">
+                      <option value="Paid (UPI / GPay)">UPI / GPay</option>
+                      <option value="Paid (Cash)">Cash</option>
+                      <option value="Pending">Pending</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-600 mb-1" for="followUpDate">Next Follow-Up Date</label>
+                  <input id="followUpDate" type="date" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                </div>
+                <div class="flex items-end gap-2">
+                  <button id="btnSaveRx" type="button" class="w-full py-2 px-3 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center justify-center gap-1.5 transition">
+                    <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+                    <span>Save to History</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- RIGHT COLUMN: Live Prescription Print & Share Preview -->
+          <section id="previewPanel" class="hidden lg:block lg:col-span-6 space-y-3 print-only-container">
+
+            <!-- Preview Toolbar -->
+            <div class="no-print bg-white rounded-xl border border-slate-200 shadow-sm px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-700">Paper Size:</span>
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                  <button id="btnA4" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm">A4</button>
+                  <button id="btnA5" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900">A5</button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button id="btnCopyWa" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  <span>Copy Text</span>
+                </button>
+                <button id="btnPreviewWa" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  <span>Share on WhatsApp</span>
+                </button>
+                <button id="btnPrintMain" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-900 shadow-sm transition">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  <span>Print Format</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Printable Prescription Sheet -->
+            <article id="rxSheet" class="bg-white rounded-xl border border-slate-300 shadow-md p-5 sm:p-7 text-slate-900 transition-all">
+              <div>
+                <header class="border-b-2 border-slate-800 pb-3.5 mb-4">
+                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                    <div class="flex items-start gap-2.5">
+                      <div class="w-10 h-10 rounded-lg bg-amber-400/90 border border-amber-500 text-slate-900 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 2v20M7 7h10" />
+                          <circle cx="12" cy="14" r="5" class="opacity-40" />
+                        </svg>
+                      </div>
+                      <div>
+                        <h2 id="sheetClinicName" class="font-serif-clinic text-lg sm:text-xl font-bold tracking-wide text-slate-900 uppercase leading-tight">
+                          Divine Providence Homoeopathy Care
+                        </h2>
+                        <p id="sheetTagline" class="text-xs italic text-emerald-800 font-medium mt-0.5">
+                          "Best choice for your safest cure"
+                        </p>
+                      </div>
+                    </div>
+                    <div class="sm:text-right">
+                      <p id="sheetDoctorName" class="text-sm font-bold text-slate-900">Dr. R. John Alex Ranjith</p>
+                      <p id="sheetDoctorQual" class="text-[11px] font-semibold text-slate-700">B.H.M.S, D.YOGA</p>
+                      <p id="sheetDoctorTitle" class="text-[11px] text-slate-600">Homoeopathic Physician</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-2.5 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-slate-600">
+                    <span id="sheetAddress">B3, SS Plaza, Cheranmahadevi Road, Kodieshvaran Nagar, (Near Petrol Bunk) Tirunelveli - 627 004.</span>
+                    <span class="font-medium text-slate-800">
+                      Ph: <span id="sheetPhone">7373373527</span> | <span id="sheetEmail">drjohnalexranjith6151@gmail.com</span>
+                    </span>
+                  </div>
+                </header>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 mb-4 grid grid-cols-2 sm:grid-cols-4 gap-y-1.5 gap-x-3 text-xs">
+                  <div class="col-span-2">
+                    <span class="text-slate-500">Patient:</span>
+                    <strong id="sheetPatientName" class="text-slate-900 ml-1">—</strong>
+                  </div>
+                  <div>
+                    <span class="text-slate-500">Age / Sex:</span>
+                    <strong id="sheetAgeGender" class="text-slate-900 ml-1">—</strong>
+                  </div>
+                  <div>
+                    <span class="text-slate-500">Date:</span>
+                    <strong id="sheetDate" class="text-slate-900 ml-1">—</strong>
+                  </div>
+                  <div class="col-span-2">
+                    <span class="text-slate-500">Phone:</span>
+                    <span id="sheetPatientPhone" class="text-slate-800 ml-1">—</span>
+                  </div>
+                  <div class="col-span-2 sm:text-right">
+                    <span class="text-slate-500">Rx No:</span>
+                    <strong id="sheetRxNumber" class="text-slate-900 ml-1">—</strong>
+                  </div>
+                </div>
+
+                <div id="sheetClinicalBox" class="mb-4 text-xs space-y-1 border-l-2 border-emerald-600 pl-3">
+                  <p id="sheetComplaintsRow"><span class="font-semibold text-slate-700">Complaints:</span> <span id="sheetComplaints" class="text-slate-800"></span></p>
+                  <p id="sheetDiagnosisRow"><span class="font-semibold text-slate-700">Diagnosis:</span> <span id="sheetDiagnosis" class="text-slate-800"></span></p>
+                  <p id="sheetVitalsRow"><span class="font-semibold text-slate-700">Vitals:</span> <span id="sheetVitals" class="text-slate-800"></span></p>
+                </div>
+
+                <div class="mb-5">
+                  <div class="flex items-center gap-1.5 mb-2">
+                    <span class="text-xl font-serif font-bold text-slate-900 leading-none">℞</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Prescribed Medicines</span>
+                  </div>
+
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="border-y border-slate-300 bg-slate-100/80 text-slate-700">
+                          <th class="py-2 px-2 font-semibold w-7">#</th>
+                          <th class="py-2 px-2 font-semibold">Medicine / Potency</th>
+                          <th class="py-2 px-2 font-semibold">Dosage &amp; Form</th>
+                          <th class="py-2 px-2 font-semibold">Frequency &amp; Timing</th>
+                          <th class="py-2 px-2 font-semibold w-20">Duration</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sheetMedicinesBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div id="sheetAdviceBox" class="bg-amber-50/60 border border-amber-200/80 rounded-lg p-3 mb-4 text-xs space-y-1">
+                  <p class="font-semibold text-slate-800">Advice &amp; Precautions:</p>
+                  <p id="sheetAdvice" class="text-slate-700 whitespace-pre-line"></p>
+                </div>
+
+                <div id="sheetFeeBox" class="hidden bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span id="sheetFeeBreakdown" class="text-slate-700"></span>
+                  <strong id="sheetFeeTotal" class="text-slate-900"></strong>
+                </div>
+              </div>
+
+              <footer class="pt-6 mt-4 border-t border-slate-200 flex items-end justify-between gap-4 text-xs">
+                <div>
+                  <p id="sheetFollowUpRow" class="text-slate-700">
+                    <span class="font-semibold">Next Follow-Up:</span>
+                    <span id="sheetFollowUp" class="ml-1 font-medium text-emerald-800">—</span>
+                  </p>
+                  <p class="text-[10px] text-slate-400 mt-1">Generated via Divine Providence Digital Rx</p>
+                </div>
+                <div class="text-center min-w-[160px]">
+                  <div class="h-8 border-b border-slate-400 mb-1"></div>
+                  <p id="sheetSignDoctor" class="font-bold text-slate-900 text-[11px]">Dr. R. John Alex Ranjith</p>
+                  <p class="text-[10px] text-slate-500">B.H.M.S, D.YOGA • Reg. Homoeopathic Physician</p>
+                </div>
+              </footer>
+            </article>
+          </section>
+        </main>
+      </div>
+
+      <!-- TAB 2: Bookings Queue (Doctor Only) -->
+      <div id="bookingsTabContent" class="no-print hidden flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 space-y-4">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Public Consultation &amp; Admission Bookings</h2>
+            <p class="text-xs text-slate-500">Review incoming requests, confirm via WhatsApp, or load a patient straight into the Prescription Pad.</p>
+          </div>
+          <button id="btnClearCompletedBookings" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200">
+            Clear Completed
+          </button>
+        </div>
+        <div id="bookingsListContainer" class="space-y-3"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WhatsApp Share Modal -->
+  <div id="waModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-emerald-700 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <h3 class="text-sm font-semibold">Share Prescription on WhatsApp</h3>
+        </div>
+        <button id="closeWaModal" type="button" class="p-1 rounded-lg hover:bg-emerald-600 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1" for="waTargetPhone">Recipient WhatsApp Number (leave blank to pick contact in WhatsApp)</label>
+          <input id="waTargetPhone" type="tel" placeholder="e.g. 9876543210 (auto-adds +91 for 10 digits)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1" for="waMessagePreview">Formatted WhatsApp Message</label>
+          <textarea id="waMessagePreview" rows="10" class="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+          <button id="btnCopyWaModal" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 inline-flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy Message</span>
+          </button>
+          <a id="btnOpenWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Open WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="historyModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          <h3 class="text-sm font-semibold">Saved Prescriptions</h3>
+        </div>
+        <button id="closeHistoryModal" type="button" class="p-1 rounded-lg hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-3 border-b border-slate-200 bg-slate-50 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 border border-slate-300">
+            <button id="btnHistByPatient" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm">By Patient</button>
+            <button id="btnHistAllVisits" type="button" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900">All Visits</button>
+          </div>
+          <span id="historyPatientStats" class="text-[11px] text-slate-500 font-medium"></span>
+        </div>
+        <input id="historySearch" type="search" placeholder="Search by patient name, Rx #, phone, or diagnosis..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+      </div>
+      <div id="historyList" class="p-4 space-y-2.5 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Clinic & Security Settings Modal -->
+  <div id="settingsModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <h3 class="text-sm font-semibold">Clinic Info, PIN &amp; Backup</h3>
+        </div>
+        <button id="closeSettingsModal" type="button" class="p-1 rounded-lg hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3 text-xs overflow-y-auto">
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="cfgClinicName">Clinic Name</label>
+          <input id="cfgClinicName" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="cfgTagline">Tagline</label>
+          <input id="cfgTagline" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="cfgDoctorName">Doctor Name</label>
+            <input id="cfgDoctorName" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="cfgDoctorQual">Qualifications</label>
+            <input id="cfgDoctorQual" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="cfgDoctorTitle">Designation</label>
+            <input id="cfgDoctorTitle" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="cfgPhone">Clinic Phone (Booking WhatsApp)</label>
+            <input id="cfgPhone" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="cfgEmail">Clinic Email</label>
+            <input id="cfgEmail" type="email" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block font-medium text-slate-600 mb-1" for="cfgDoctorPin">Doctor Portal PIN</label>
+            <input id="cfgDoctorPin" type="text" maxlength="12" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-600 mb-1" for="cfgAddress">Clinic Address</label>
+          <textarea id="cfgAddress" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-300"></textarea>
+        </div>
+
+        <!-- Backup & Restore -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <p class="font-semibold text-slate-700">Backup &amp; Restore Clinic Data (JSON)</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportBackup" type="button" class="px-3 py-1.5 rounded-lg font-medium bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Export Backup</span>
+            </button>
+            <label class="px-3 py-1.5 rounded-lg font-medium bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Restore Backup</span>
+              <input id="inputRestoreBackup" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <button id="btnResetClinic" type="button" class="px-3 py-2 rounded-lg font-medium text-slate-600 hover:bg-slate-100">Reset Default</button>
+          <button id="btnSaveClinic" type="button" class="px-4 py-2 rounded-lg font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <script>
+    (function () {
+      const DEFAULT_CLINIC = {
+        clinicName: "Divine Providence Homoeopathy Care",
+        tagline: "Best choice for your safest cure",
+        doctorName: "Dr. R. John Alex Ranjith",
+        doctorQual: "B.H.M.S, D.YOGA",
+        doctorTitle: "Homoeopathic Physician",
+        phone: "7373373527",
+        email: "drjohnalexranjith6151@gmail.com",
+        address: "B3, SS Plaza, Cheranmahadevi Road, Kodieshvaran Nagar, (Near Petrol Bunk) Tirunelveli - 627 004.",
+        doctorPin: "1994"
+      };
+
+      const CONDITION_PRESETS = {
+        rhinitis: {
+          complaints: "Recurrent sneezing, watery nasal discharge, worse in early morning",
+          diagnosis: "Allergic Rhinitis",
+          advice: "Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine.\nAvoid cold drinks and dust exposure.",
+          medicines: [
+            { name: "Arsenicum Album", potency: "30C", form: "Globules", dosage: "4 Pills", frequency: "TDS (3x/day)", timing: "Before Food", duration: "7 Days" },
+            { name: "Allium Cepa", potency: "30C", form: "Dilution", dosage: "5 Drops in water", frequency: "BD (2x/day)", timing: "After Food", duration: "7 Days" }
+          ]
+        },
+        fever: {
+          complaints: "Sudden fever, body ache, throat irritation, mild headache",
+          diagnosis: "Acute Upper Respiratory Catarrh",
+          advice: "Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine.\nDrink plenty of lukewarm water and take adequate rest.",
+          medicines: [
+            { name: "Belladonna", potency: "30C", form: "Dilution", dosage: "5 Drops in water", frequency: "TDS (3x/day)", timing: "Before Food", duration: "5 Days" },
+            { name: "Ferrum Phosphoricum", potency: "6X", form: "Biochemic Tabs", dosage: "4 Tabs", frequency: "QID (4x/day)", timing: "After Food", duration: "5 Days" }
+          ]
+        },
+        gastritis: {
+          complaints: "Bloating, sour eructations, heaviness after meals",
+          diagnosis: "Acid Peptic Dyspepsia",
+          advice: "Avoid spicy/oily food, coffee, and late-night meals.\nTake small frequent meals and lukewarm water.",
+          medicines: [
+            { name: "Nux Vomica", potency: "200C", form: "Globules", dosage: "4 Pills", frequency: "HS (Bedtime)", timing: "After Food", duration: "7 Days" },
+            { name: "Carbo Vegetabilis", potency: "30C", form: "Globules", dosage: "4 Pills", frequency: "BD (2x/day)", timing: "Before Food", duration: "7 Days" }
+          ]
+        },
+        joint: {
+          complaints: "Joint stiffness and pain, worse on first motion, better by warmth",
+          diagnosis: "Musculoskeletal Strain / Arthritis",
+          advice: "Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine.\nGentle warm water compress twice daily.",
+          medicines: [
+            { name: "Rhus Toxicodendron", potency: "200C", form: "Globules", dosage: "4 Pills", frequency: "BD (2x/day)", timing: "Before Food", duration: "14 Days" },
+            { name: "Calcarea Fluorica", potency: "6X", form: "Biochemic Tabs", dosage: "4 Tabs", frequency: "TDS (3x/day)", timing: "After Food", duration: "14 Days" }
+          ]
+        }
+      };
+
+      const STORAGE_CLINIC_KEY = "dp_hc_clinic_v1";
+      const STORAGE_HISTORY_KEY = "dp_hc_history_v1";
+      const STORAGE_BOOKINGS_KEY = "dp_hc_bookings_v1";
+
+      function todayISO() {
+        const d = new Date();
+        const off = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - off * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
+      function addDaysISO(days) {
+        const d = new Date();
+        d.setDate(d.getDate() + days);
+        const off = d.getTimezoneOffset();
+        const local = new Date(d.getTime() - off * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return "—";
+        const parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      let storedClinic = loadStorage(STORAGE_CLINIC_KEY, {});
+      if (storedClinic.doctorPin === "1234") storedClinic.doctorPin = "1994";
+      let clinic = Object.assign({}, DEFAULT_CLINIC, storedClinic);
+      let history = loadStorage(STORAGE_HISTORY_KEY, []);
+      let bookings = loadStorage(STORAGE_BOOKINGS_KEY, []);
+      let doctorUnlocked = false;
+      let selectedBookingType = "Consultation (Clinic Visit)";
+      let medIdCounter = 1;
+
+      let state = {
+        patientName: "Arunachalam S.",
+        patientAge: "38 Yrs",
+        patientGender: "Male",
+        patientPhone: "",
+        rxDate: todayISO(),
+        rxNumber: "RX-2026-001",
+        complaints: "Recurrent sneezing, watery nasal discharge, worse in early morning",
+        diagnosis: "Allergic Rhinitis",
+        vitals: "BP: 120/80 mmHg | Pulse: 74/min | Wt: 70 kg",
+        advice: "Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine.\nDrink plenty of lukewarm water and take adequate rest.",
+        followUpDate: addDaysISO(7),
+        showFee: false,
+        consultFee: "",
+        medFee: "",
+        payMode: "Paid (UPI / GPay)",
+        medicines: [
+          {
+            id: medIdCounter++,
+            name: "Arsenicum Album",
+            potency: "30C",
+            form: "Globules",
+            dosage: "4 Pills",
+            frequency: "TDS (3x/day)",
+            timing: "Before Food",
+            duration: "7 Days"
+          },
+          {
+            id: medIdCounter++,
+            name: "Allium Cepa",
+            potency: "30C",
+            form: "Dilution",
+            dosage: "5 Drops in water",
+            frequency: "BD (2x/day)",
+            timing: "After Food",
+            duration: "7 Days"
+          }
+        ]
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = el("toast");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.add("hidden"), 2600);
+      }
+
+      function escapeAttr(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function formatWaUrl(phoneRaw, messageText) {
+        const digits = (phoneRaw || "").replace(/\D/g, "");
+        let target = "";
+        if (digits.length === 10) {
+          target = "91" + digits;
+        } else if (digits.length > 10) {
+          target = digits;
+        }
+        const encoded = encodeURIComponent(messageText);
+        return target ? `https://wa.me/${target}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+      }
+
+      // Portal Switching
+      function switchMainPortal(mode) {
+        if (mode === "public") {
+          el("publicPortal").classList.remove("hidden");
+          el("doctorPortal").classList.add("hidden");
+          el("navPublicBtn").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-400 text-slate-900 transition";
+          el("navDoctorBtn").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-200 hover:text-white transition";
+        } else {
+          el("publicPortal").classList.add("hidden");
+          el("doctorPortal").classList.remove("hidden");
+          el("navDoctorBtn").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-400 text-slate-900 transition";
+          el("navPublicBtn").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold text-slate-200 hover:text-white transition";
+          if (doctorUnlocked) {
+            el("doctorLockScreen").classList.add("hidden");
+            el("doctorWorkspace").classList.remove("hidden");
+          } else {
+            el("doctorLockScreen").classList.remove("hidden");
+            el("doctorWorkspace").classList.add("hidden");
+            el("pinError").classList.add("hidden");
+            el("doctorPinInput").value = "";
+            setTimeout(() => el("doctorPinInput").focus(), 50);
+          }
+        }
+      }
+
+      el("navPublicBtn").addEventListener("click", () => switchMainPortal("public"));
+      el("navDoctorBtn").addEventListener("click", () => switchMainPortal("doctor"));
+      el("btnGoDoctorFromCard").addEventListener("click", () => switchMainPortal("doctor"));
+
+      // Doctor PIN Authentication
+      el("pinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = el("doctorPinInput").value.trim();
+        if (entered === (clinic.doctorPin || "1994")) {
+          doctorUnlocked = true;
+          el("pinError").classList.add("hidden");
+          el("doctorLockScreen").classList.add("hidden");
+          el("doctorWorkspace").classList.remove("hidden");
+          renderBookingsList();
+          showToast("Doctor Rx Portal unlocked");
+        } else {
+          el("pinError").classList.remove("hidden");
+        }
+      });
+
+      el("btnLockDoctor").addEventListener("click", () => {
+        doctorUnlocked = false;
+        switchMainPortal("public");
+        showToast("Doctor Portal locked");
+      });
+
+      function switchDoctorTab(tab) {
+        if (tab === "rx") {
+          el("rxTabContent").classList.remove("hidden");
+          el("bookingsTabContent").classList.add("hidden");
+          el("docTabRx").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition";
+          el("docTabBookings").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        } else {
+          el("rxTabContent").classList.add("hidden");
+          el("bookingsTabContent").classList.remove("hidden");
+          el("docTabBookings").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition";
+          el("docTabRx").className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+          renderBookingsList();
+        }
+      }
+
+      el("docTabRx").addEventListener("click", () => switchDoctorTab("rx"));
+      el("docTabBookings").addEventListener("click", () => switchDoctorTab("bookings"));
+
+      // Public Booking Logic with Daily Token Numbering
+      el("bkDate").value = todayISO();
+
+      document.querySelectorAll(".booking-type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedBookingType = btn.dataset.bookingType;
+          document.querySelectorAll(".booking-type-btn").forEach((b) => {
+            b.className = "booking-type-btn px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold text-left transition";
+          });
+          btn.className = "booking-type-btn px-3 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-xs font-semibold text-left transition";
+        });
+      });
+
+      function updateBookingsBadge() {
+        el("bookingsCount").textContent = bookings.length;
+        const todayCount = bookings.filter((b) => b.date === todayISO()).length;
+        el("pubTodayTokens").textContent = todayCount;
+      }
+
+      el("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const prefDate = el("bkDate").value;
+        const sameDayCount = bookings.filter((b) => b.date === prefDate).length;
+        const tokenNum = `Token #${String(sameDayCount + 1).padStart(2, "0")}`;
+        const bkId = `BK-${String(bookings.length + 1).padStart(3, "0")}`;
+        const entry = {
+          id: bkId,
+          token: tokenNum,
+          type: selectedBookingType,
+          name: el("bkName").value.trim(),
+          age: el("bkAge").value.trim(),
+          gender: el("bkGender").value,
+          phone: el("bkPhone").value.trim(),
+          date: prefDate,
+          slot: el("bkSlot").value,
+          reason: el("bkReason").value.trim(),
+          status: "Pending",
+          createdAt: new Date().toISOString()
+        };
+        bookings.unshift(entry);
+        saveStorage(STORAGE_BOOKINGS_KEY, bookings);
+        updateBookingsBadge();
+
+        const msg = [
+          `*NEW ${entry.type.toUpperCase()} REQUEST*`,
+          `*${entry.token}* | *Ref:* ${entry.id}`,
+          `*Patient:* ${entry.name} (${entry.age}, ${entry.gender})`,
+          `*Mobile:* ${entry.phone}`,
+          `*Preferred Date:* ${formatDisplayDate(entry.date)} (${entry.slot})`,
+          `*Reason / Symptoms:* ${entry.reason}`
+        ].join("\n");
+
+        el("bkConfirmToken").textContent = entry.token;
+        el("bkConfirmId").textContent = entry.id;
+        el("bkConfirmSummary").textContent = `${entry.type} for ${entry.name} on ${formatDisplayDate(entry.date)} (${entry.slot}).`;
+        el("bkWaSendLink").href = formatWaUrl(clinic.phone, msg);
+        el("bookingConfirmBox").classList.remove("hidden");
+        el("bookingForm").classList.add("hidden");
+        showToast(`Booking saved (${entry.token})!`);
+      });
+
+      el("btnBookAnother").addEventListener("click", () => {
+        el("bookingForm").reset();
+        el("bkDate").value = todayISO();
+        el("bookingConfirmBox").classList.add("hidden");
+        el("bookingForm").classList.remove("hidden");
+      });
+
+      function renderBookingsList() {
+        const container = el("bookingsListContainer");
+        if (bookings.length === 0) {
+          container.innerHTML = `<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-xs text-slate-500">No public consultation or admission bookings yet.</div>`;
+          return;
+        }
+        container.innerHTML = bookings.map((b, idx) => {
+          const badgeClass =
+            b.status === "Completed" ? "bg-slate-100 text-slate-700 border-slate-200" :
+            b.status === "Confirmed" ? "bg-emerald-100 text-emerald-800 border-emerald-200" :
+            "bg-amber-100 text-amber-800 border-amber-200";
+          const waReply = `Hello ${b.name}, your ${b.type} (${b.token || b.id}) at ${clinic.clinicName} on ${formatDisplayDate(b.date)} (${b.slot}) is confirmed. — ${clinic.doctorName}`;
+          return `
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${b.token ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-900 text-amber-300">${escapeHtml(b.token)}</span>` : ""}
+                  <span class="text-xs font-bold text-slate-900">${escapeHtml(b.name)}</span>
+                  <span class="text-[11px] text-slate-500">(${escapeHtml(b.age)}, ${escapeHtml(b.gender)})</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${badgeClass}">${escapeHtml(b.status)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-sky-50 text-sky-800 border border-sky-200">${escapeHtml(b.type)}</span>
+                </div>
+                <p class="text-xs text-slate-600">
+                  <strong>Date:</strong> ${formatDisplayDate(b.date)} (${escapeHtml(b.slot)}) • <strong>Phone:</strong> ${escapeHtml(b.phone)} • <strong>Ref:</strong> ${escapeHtml(b.id)}
+                </p>
+                <p class="text-xs text-slate-700"><strong>Reason:</strong> ${escapeHtml(b.reason)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" data-bk-rx="${idx}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white">Write Rx</button>
+                <a href="${formatWaUrl(b.phone, waReply)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Confirm WA</a>
+                <select data-bk-status="${idx}" class="px-2 py-1.5 rounded-lg text-xs border border-slate-300 bg-white">
+                  ${["Pending", "Confirmed", "Completed"].map(st => `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      el("bookingsListContainer").addEventListener("click", (e) => {
+        const rxBtn = e.target.closest("[data-bk-rx]");
+        if (rxBtn) {
+          const b = bookings[Number(rxBtn.dataset.bkRx)];
+          if (b) {
+            state.patientName = b.name;
+            state.patientAge = b.age;
+            state.patientGender = b.gender;
+            state.patientPhone = b.phone;
+            state.complaints = b.reason;
+            state.rxDate = todayISO();
+            state.rxNumber = `RX-2026-${String(history.length + 1).padStart(3, "0")}`;
+            syncInputsFromState();
+            renderPreviewSheet();
+            switchDoctorTab("rx");
+            showToast(`Loaded ${b.name} into Prescription Pad`);
+          }
+        }
+      });
+
+      el("bookingsListContainer").addEventListener("change", (e) => {
+        const sel = e.target.closest("[data-bk-status]");
+        if (sel) {
+          const idx = Number(sel.dataset.bkStatus);
+          if (bookings[idx]) {
+            bookings[idx].status = sel.value;
+            saveStorage(STORAGE_BOOKINGS_KEY, bookings);
+            renderBookingsList();
+          }
+        }
+      });
+
+      el("btnClearCompletedBookings").addEventListener("click", () => {
+        bookings = bookings.filter((b) => b.status !== "Completed");
+        saveStorage(STORAGE_BOOKINGS_KEY, bookings);
+        updateBookingsBadge();
+        renderBookingsList();
+        showToast("Cleared completed bookings");
+      });
+
+      // Prescription Pad Logic
+      function syncInputsFromState() {
+        el("patientName").value = state.patientName;
+        el("patientAge").value = state.patientAge;
+        el("patientGender").value = state.patientGender;
+        el("patientPhone").value = state.patientPhone;
+        el("rxDate").value = state.rxDate;
+        el("rxNumber").value = state.rxNumber;
+        el("complaints").value = state.complaints;
+        el("diagnosis").value = state.diagnosis;
+        el("vitals").value = state.vitals;
+        el("adviceText").value = state.advice;
+        el("followUpDate").value = state.followUpDate;
+        el("showFeeOnPrint").checked = Boolean(state.showFee);
+        el("consultFee").value = state.consultFee || "";
+        el("medFee").value = state.medFee || "";
+        el("payMode").value = state.payMode || "Paid (UPI / GPay)";
+      }
+
+      function renderClinicDetails() {
+        el("pubClinicName").textContent = clinic.clinicName;
+        el("pubTagline").textContent = `"${clinic.tagline}"`;
+        el("pubDoctorName").textContent = clinic.doctorName;
+        el("pubDoctorQual").textContent = clinic.doctorQual;
+        el("pubDoctorTitle").textContent = clinic.doctorTitle;
+        el("pubAddress").textContent = clinic.address;
+        el("pubPhone").textContent = clinic.phone;
+        el("pubEmail").textContent = clinic.email;
+
+        el("sheetClinicName").textContent = clinic.clinicName;
+        el("sheetTagline").textContent = `"${clinic.tagline}"`;
+        el("sheetDoctorName").textContent = clinic.doctorName;
+        el("sheetDoctorQual").textContent = clinic.doctorQual;
+        el("sheetDoctorTitle").textContent = clinic.doctorTitle;
+        el("sheetAddress").textContent = clinic.address;
+        el("sheetPhone").textContent = clinic.phone;
+        el("sheetEmail").textContent = clinic.email;
+        el("sheetSignDoctor").textContent = clinic.doctorName;
+      }
+
+      function renderMedicineInputs() {
+        const container = el("medicinesList");
+        if (state.medicines.length === 0) {
+          container.innerHTML = `<div class="text-center py-6 border border-dashed border-slate-300 rounded-lg text-xs text-slate-500">No medicines added yet. Click "Add Medicine" or use a quick-add chip above.</div>`;
+          return;
+        }
+
+        container.innerHTML = state.medicines.map((m, idx) => `
+          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/70 space-y-2.5" data-med-id="${m.id}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-700">Medicine #${idx + 1}</span>
+              <button type="button" data-remove-med="${m.id}" class="text-rose-600 hover:text-rose-700 text-xs font-medium inline-flex items-center gap-1">
+                <span>Remove</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-5">
+                <input type="text" data-field="name" data-id="${m.id}" value="${escapeAttr(m.name)}" placeholder="Remedy / Medicine Name" class="med-input w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div class="sm:col-span-3">
+                <input type="text" data-field="potency" data-id="${m.id}" value="${escapeAttr(m.potency)}" placeholder="Potency (30C, 200C)" class="med-input w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div class="sm:col-span-4">
+                <select data-field="form" data-id="${m.id}" class="med-input w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  ${["Globules", "Dilution", "Biochemic Tabs", "Mother Tincture (Q)", "Tablets", "Syrup", "Ointment", "Drops"].map(opt => `<option value="${opt}" ${m.form === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <input type="text" data-field="dosage" data-id="${m.id}" value="${escapeAttr(m.dosage)}" placeholder="Dosage (4 Pills)" class="med-input w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div class="sm:col-span-3">
+                <select data-field="frequency" data-id="${m.id}" class="med-input w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  ${["OD (1x/day)", "BD (2x/day)", "TDS (3x/day)", "QID (4x/day)", "HS (Bedtime)", "SOS (As needed)", "Weekly Once"].map(opt => `<option value="${opt}" ${m.frequency === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <select data-field="timing" data-id="${m.id}" class="med-input w-full px-2 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  ${["Before Food", "After Food", "Empty Stomach", "With Warm Water", "Anytime"].map(opt => `<option value="${opt}" ${m.timing === opt ? "selected" : ""}>${opt}</option>`).join("")}
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <input type="text" data-field="duration" data-id="${m.id}" value="${escapeAttr(m.duration)}" placeholder="Duration (7 Days)" class="med-input w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderPreviewSheet() {
+        el("sheetPatientName").textContent = state.patientName.trim() || "—";
+        el("sheetAgeGender").textContent = [state.patientAge.trim(), state.patientGender].filter(Boolean).join(" / ") || "—";
+        el("sheetDate").textContent = formatDisplayDate(state.rxDate);
+        el("sheetPatientPhone").textContent = state.patientPhone.trim() || "—";
+        el("sheetRxNumber").textContent = state.rxNumber.trim() || "—";
+
+        const hasComp = Boolean(state.complaints.trim());
+        const hasDiag = Boolean(state.diagnosis.trim());
+        const hasVit = Boolean(state.vitals.trim());
+        el("sheetComplaintsRow").style.display = hasComp ? "" : "none";
+        el("sheetDiagnosisRow").style.display = hasDiag ? "" : "none";
+        el("sheetVitalsRow").style.display = hasVit ? "" : "none";
+        el("sheetClinicalBox").style.display = (hasComp || hasDiag || hasVit) ? "" : "none";
+        el("sheetComplaints").textContent = state.complaints.trim();
+        el("sheetDiagnosis").textContent = state.diagnosis.trim();
+        el("sheetVitals").textContent = state.vitals.trim();
+
+        const tbody = el("sheetMedicinesBody");
+        if (state.medicines.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-400 italic">No medicines prescribed yet</td></tr>`;
+        } else {
+          tbody.innerHTML = state.medicines.map((m, i) => `
+            <tr>
+              <td class="py-2 px-2 font-medium text-slate-500 align-top">${i + 1}</td>
+              <td class="py-2 px-2 align-top">
+                <div class="font-semibold text-slate-900">${escapeHtml(m.name || "Untitled Remedy")} <span class="text-emerald-800">${escapeHtml(m.potency)}</span></div>
+              </td>
+              <td class="py-2 px-2 align-top text-slate-700">${escapeHtml(m.dosage)} <span class="text-slate-500">(${escapeHtml(m.form)})</span></td>
+              <td class="py-2 px-2 align-top text-slate-700">${escapeHtml(m.frequency)}<br/><span class="text-[11px] text-slate-500">${escapeHtml(m.timing)}</span></td>
+              <td class="py-2 px-2 align-top font-medium text-slate-800">${escapeHtml(m.duration)}</td>
+            </tr>
+          `).join("");
+        }
+
+        const hasAdvice = Boolean(state.advice.trim());
+        el("sheetAdviceBox").style.display = hasAdvice ? "" : "none";
+        el("sheetAdvice").textContent = state.advice.trim();
+        el("sheetFollowUp").textContent = formatDisplayDate(state.followUpDate);
+
+        // Fee Receipt on Sheet
+        const cFee = Number(state.consultFee) || 0;
+        const mFee = Number(state.medFee) || 0;
+        const totalFee = cFee + mFee;
+        if (state.showFee && totalFee > 0) {
+          el("sheetFeeBox").classList.remove("hidden");
+          el("sheetFeeBreakdown").textContent = `Consult: ₹${cFee} | Medicines: ₹${mFee} (${state.payMode})`;
+          el("sheetFeeTotal").textContent = `Total: ₹${totalFee}`;
+        } else {
+          el("sheetFeeBox").classList.add("hidden");
+        }
+      }
+
+      function buildWhatsAppText() {
+        const lines = [];
+        lines.push(`*${clinic.clinicName.toUpperCase()}*`);
+        lines.push(`_${clinic.tagline}_`);
+        lines.push(`${clinic.doctorName} (${clinic.doctorQual})`);
+        lines.push(`--------------------------------`);
+        lines.push(`*Rx No:* ${state.rxNumber || "-"} | *Date:* ${formatDisplayDate(state.rxDate)}`);
+        lines.push(`*Patient:* ${state.patientName || "-"} (${[state.patientAge, state.patientGender].filter(Boolean).join(", ")})`);
+        if (state.complaints.trim()) lines.push(`*Complaints:* ${state.complaints.trim()}`);
+        if (state.diagnosis.trim()) lines.push(`*Diagnosis:* ${state.diagnosis.trim()}`);
+        lines.push(``);
+        lines.push(`*℞ PRESCRIBED MEDICINES:*`);
+        if (state.medicines.length === 0) {
+          lines.push(`(None listed)`);
+        } else {
+          state.medicines.forEach((m, idx) => {
+            lines.push(`${idx + 1}. *${m.name || "Medicine"} ${m.potency}* — ${m.dosage} (${m.form}), ${m.frequency}, ${m.timing} for *${m.duration}*`);
+          });
+        }
+        if (state.advice.trim()) {
+          lines.push(``);
+          lines.push(`*Advice / Precautions:*`);
+          lines.push(state.advice.trim());
+        }
+        const totalFee = (Number(state.consultFee) || 0) + (Number(state.medFee) || 0);
+        if (state.showFee && totalFee > 0) {
+          lines.push(``);
+          lines.push(`*Fee Receipt:* ₹${totalFee} (${state.payMode})`);
+        }
+        if (state.followUpDate) {
+          lines.push(``);
+          lines.push(`*Next Follow-Up:* ${formatDisplayDate(state.followUpDate)}`);
+        }
+        lines.push(``);
+        lines.push(`📍 ${clinic.address}`);
+        lines.push(`📞 ${clinic.phone}`);
+        return lines.join("\n");
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Prescription copied for WhatsApp!")).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Prescription copied for WhatsApp!");
+        } catch (e) {
+          showToast("Copy failed — please copy manually from the WhatsApp preview.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function updateHistoryBadge() {
+        el("historyCount").textContent = history.length;
+      }
+
+      let historyViewMode = "patient";
+
+      function getPatientKey(item) {
+        const phoneDigits = (item.patientPhone || "").replace(/\D/g, "").slice(-10);
+        if (phoneDigits.length === 10) return "phone:" + phoneDigits;
+        return "name:" + (item.patientName || "unnamed").trim().toLowerCase();
+      }
+
+      function renderHistoryList(query = "") {
+        const list = el("historyList");
+        const q = query.trim().toLowerCase();
+        const filtered = history
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => {
+            if (!q) return true;
+            return (
+              (item.patientName || "").toLowerCase().includes(q) ||
+              (item.rxNumber || "").toLowerCase().includes(q) ||
+              (item.patientPhone || "").toLowerCase().includes(q) ||
+              (item.diagnosis || "").toLowerCase().includes(q)
+            );
+          });
+
+        const uniquePatients = new Set(history.map((h) => getPatientKey(h)));
+        el("historyPatientStats").textContent = `${uniquePatients.size} patient(s) • ${history.length} visit(s)`;
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">${history.length === 0 ? 'No saved prescriptions yet. Click "Save to History" after filling a prescription.' : "No matching prescriptions found."}</p>`;
+          return;
+        }
+
+        if (historyViewMode === "all") {
+          list.innerHTML = filtered.map(({ item, idx }) => `
+            <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3 hover:bg-slate-50">
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(item.patientName || "Unnamed Patient")} <span class="text-slate-400 font-normal">(${escapeHtml(item.rxNumber)})</span></p>
+                <p class="text-[11px] text-slate-500">${formatDisplayDate(item.rxDate)} • ${item.medicines.length} medicine(s) ${item.diagnosis ? "• " + escapeHtml(item.diagnosis) : ""}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-followup-history="${idx}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white">Follow-Up</button>
+                <button type="button" data-load-history="${idx}" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Load</button>
+                <button type="button" data-del-history="${idx}" class="px-2 py-1 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50">Delete</button>
+              </div>
+            </div>
+          `).join("");
+          return;
+        }
+
+        const groups = new Map();
+        filtered.forEach(({ item, idx }) => {
+          const key = getPatientKey(item);
+          if (!groups.has(key)) {
+            groups.set(key, {
+              name: item.patientName || "Unnamed Patient",
+              age: item.patientAge || "",
+              gender: item.patientGender || "",
+              phone: item.patientPhone || "",
+              visits: []
+            });
+          }
+          groups.get(key).visits.push({ item, idx });
+        });
+
+        list.innerHTML = Array.from(groups.values()).map((grp) => {
+          const latest = grp.visits[0].item;
+          const latestIdx = grp.visits[0].idx;
+          return `
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">
+              <div class="bg-slate-50 px-3.5 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(grp.name)}</p>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">${grp.visits.length} Visit${grp.visits.length > 1 ? "s" : ""}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">${[grp.age, grp.gender, grp.phone].filter(Boolean).map(escapeHtml).join(" • ") || "No contact details"}</p>
+                </div>
+                <button type="button" data-followup-history="${latestIdx}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 hover:bg-slate-800 text-white shrink-0">
+                  + New Follow-Up Rx
+                </button>
+              </div>
+              <div class="divide-y divide-slate-100">
+                ${grp.visits.map(({ item, idx }) => `
+                  <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50/70">
+                    <div class="min-w-0">
+                      <p class="text-xs font-medium text-slate-800">
+                        <span class="font-semibold text-emerald-800">${formatDisplayDate(item.rxDate)}</span>
+                        <span class="text-slate-400 mx-1">•</span>
+                        <span>${escapeHtml(item.rxNumber)}</span>
+                        ${item.diagnosis ? `<span class="text-slate-500"> — ${escapeHtml(item.diagnosis)}</span>` : ""}
+                      </p>
+                      <p class="text-[11px] text-slate-500 truncate">
+                        ${item.medicines.map((m) => escapeHtml((m.name || "Rx") + (m.potency ? " " + m.potency : ""))).join(", ") || "No medicines"}
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-load-history="${idx}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Load</button>
+                      <button type="button" data-del-history="${idx}" class="px-2 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50">Delete</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Condition Presets
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = CONDITION_PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.complaints = p.complaints;
+          state.diagnosis = p.diagnosis;
+          state.advice = p.advice;
+          state.medicines = p.medicines.map((m) => Object.assign({}, m, { id: medIdCounter++ }));
+          syncInputsFromState();
+          renderMedicineInputs();
+          renderPreviewSheet();
+          showToast(`Loaded ${p.diagnosis} preset`);
+        });
+      });
+
+      // Bind Rx inputs
+      [
+        ["patientName", "patientName"],
+        ["patientAge", "patientAge"],
+        ["patientGender", "patientGender"],
+        ["patientPhone", "patientPhone"],
+        ["rxDate", "rxDate"],
+        ["rxNumber", "rxNumber"],
+        ["complaints", "complaints"],
+        ["diagnosis", "diagnosis"],
+        ["vitals", "vitals"],
+        ["adviceText", "advice"],
+        ["followUpDate", "followUpDate"],
+        ["consultFee", "consultFee"],
+        ["medFee", "medFee"],
+        ["payMode", "payMode"]
+      ].forEach(([domId, key]) => {
+        el(domId).addEventListener("input", (e) => {
+          state[key] = e.target.value;
+          renderPreviewSheet();
+        });
+      });
+
+      el("showFeeOnPrint").addEventListener("change", (e) => {
+        state.showFee = e.target.checked;
+        renderPreviewSheet();
+      });
+
+      el("medicinesList").addEventListener("input", (e) => {
+        const target = e.target;
+        if (!target.classList.contains("med-input")) return;
+        const id = Number(target.dataset.id);
+        const field = target.dataset.field;
+        const med = state.medicines.find((m) => m.id === id);
+        if (med) {
+          med[field] = target.value;
+          renderPreviewSheet();
+        }
+      });
+
+      el("medicinesList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-med]");
+        if (!btn) return;
+        const id = Number(btn.dataset.removeMed);
+        state.medicines = state.medicines.filter((m) => m.id !== id);
+        renderMedicineInputs();
+        renderPreviewSheet();
+      });
+
+      el("btnAddMedicine").addEventListener("click", () => {
+        state.medicines.push({
+          id: medIdCounter++,
+          name: "",
+          potency: "30C",
+          form: "Globules",
+          dosage: "4 Pills",
+          frequency: "TDS (3x/day)",
+          timing: "Before Food",
+          duration: "7 Days"
+        });
+        renderMedicineInputs();
+        renderPreviewSheet();
+      });
+
+      document.querySelectorAll(".quick-med-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [name, potency, form, dosage, frequency, timing, duration] = btn.dataset.quickMed.split("|");
+          state.medicines.push({ id: medIdCounter++, name, potency, form, dosage, frequency, timing, duration });
+          renderMedicineInputs();
+          renderPreviewSheet();
+          showToast(`Added ${name} ${potency}`);
+        });
+      });
+
+      document.querySelectorAll(".advice-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const line = btn.dataset.advice;
+          if (!state.advice.includes(line)) {
+            state.advice = state.advice.trim() ? `${state.advice.trim()}\n${line}` : line;
+            el("adviceText").value = state.advice;
+            renderPreviewSheet();
+          }
+        });
+      });
+
+      el("btnNewRx").addEventListener("click", () => {
+        const nextNum = `RX-2026-${String(history.length + 1).padStart(3, "0")}`;
+        state = {
+          patientName: "",
+          patientAge: "",
+          patientGender: "Male",
+          patientPhone: "",
+          rxDate: todayISO(),
+          rxNumber: nextNum,
+          complaints: "",
+          diagnosis: "",
+          vitals: "",
+          advice: "Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine.",
+          followUpDate: addDaysISO(7),
+          showFee: false,
+          consultFee: "",
+          medFee: "",
+          payMode: "Paid (UPI / GPay)",
+          medicines: [
+            { id: medIdCounter++, name: "", potency: "30C", form: "Globules", dosage: "4 Pills", frequency: "TDS (3x/day)", timing: "Before Food", duration: "7 Days" }
+          ]
+        };
+        syncInputsFromState();
+        renderMedicineInputs();
+        renderPreviewSheet();
+        showToast("Started a fresh prescription");
+      });
+
+      el("btnLoadSample").addEventListener("click", () => {
+        state = {
+          patientName: "Meenakshi Sundaram",
+          patientAge: "46 Yrs",
+          patientGender: "Female",
+          patientPhone: "9842100000",
+          rxDate: todayISO(),
+          rxNumber: "RX-2026-014",
+          complaints: "Joint stiffness in knees, worse on first motion, better by warmth",
+          diagnosis: "Osteoarthritis (Right Knee)",
+          vitals: "BP: 126/82 mmHg | Pulse: 78/min | Wt: 64 kg",
+          advice: "Avoid coffee, raw onion, garlic & camphor 30 mins before/after medicine.\nGentle warm water compress on knee twice daily.",
+          followUpDate: addDaysISO(14),
+          showFee: true,
+          consultFee: "200",
+          medFee: "150",
+          payMode: "Paid (UPI / GPay)",
+          medicines: [
+            { id: medIdCounter++, name: "Rhus Toxicodendron", potency: "200C", form: "Globules", dosage: "4 Pills", frequency: "BD (2x/day)", timing: "Before Food", duration: "14 Days" },
+            { id: medIdCounter++, name: "Calcarea Fluorica", potency: "6X", form: "Biochemic Tabs", dosage: "4 Tabs", frequency: "TDS (3x/day)", timing: "After Food", duration: "14 Days" }
+          ]
+        };
+        syncInputsFromState();
+        renderMedicineInputs();
+        renderPreviewSheet();
+        showToast("Sample prescription loaded");
+      });
+
+      function triggerPrint() {
+        window.print();
+      }
+      el("btnPrintTop").addEventListener("click", triggerPrint);
+      el("btnPrintMain").addEventListener("click", triggerPrint);
+
+      el("btnA4").addEventListener("click", () => {
+        el("rxSheet").classList.remove("a5-mode");
+        el("btnA4").className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm";
+        el("btnA5").className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900";
+      });
+      el("btnA5").addEventListener("click", () => {
+        el("rxSheet").classList.add("a5-mode");
+        el("btnA5").className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm";
+        el("btnA4").className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900";
+      });
+
+      function openWaModal() {
+        const msg = buildWhatsAppText();
+        el("waTargetPhone").value = state.patientPhone;
+        el("waMessagePreview").value = msg;
+        el("btnOpenWaLink").href = formatWaUrl(state.patientPhone, msg);
+        el("waModal").classList.remove("hidden");
+        el("waModal").classList.add("flex");
+      }
+
+      el("btnWhatsAppTop").addEventListener("click", openWaModal);
+      el("btnPreviewWa").addEventListener("click", openWaModal);
+      el("closeWaModal").addEventListener("click", () => {
+        el("waModal").classList.add("hidden");
+        el("waModal").classList.remove("flex");
+      });
+
+      el("waTargetPhone").addEventListener("input", () => {
+        el("btnOpenWaLink").href = formatWaUrl(el("waTargetPhone").value, el("waMessagePreview").value);
+      });
+      el("waMessagePreview").addEventListener("input", () => {
+        el("btnOpenWaLink").href = formatWaUrl(el("waTargetPhone").value, el("waMessagePreview").value);
+      });
+
+      el("btnCopyWa").addEventListener("click", () => copyToClipboard(buildWhatsAppText()));
+      el("btnCopyWaModal").addEventListener("click", () => copyToClipboard(el("waMessagePreview").value));
+
+      el("btnSaveRx").addEventListener("click", () => {
+        const snapshot = JSON.parse(JSON.stringify(state));
+        history.unshift(snapshot);
+        if (history.length > 100) history.pop();
+        saveStorage(STORAGE_HISTORY_KEY, history);
+        updateHistoryBadge();
+        showToast("Prescription saved to history");
+      });
+
+      el("btnHistByPatient").addEventListener("click", () => {
+        historyViewMode = "patient";
+        el("btnHistByPatient").className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm";
+        el("btnHistAllVisits").className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900";
+        renderHistoryList(el("historySearch").value);
+      });
+      el("btnHistAllVisits").addEventListener("click", () => {
+        historyViewMode = "all";
+        el("btnHistAllVisits").className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm";
+        el("btnHistByPatient").className = "px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900";
+        renderHistoryList(el("historySearch").value);
+      });
+      el("btnHistory").addEventListener("click", () => {
+        el("historySearch").value = "";
+        renderHistoryList("");
+        el("historyModal").classList.remove("hidden");
+        el("historyModal").classList.add("flex");
+      });
+      el("historySearch").addEventListener("input", (e) => renderHistoryList(e.target.value));
+      el("closeHistoryModal").addEventListener("click", () => {
+        el("historyModal").classList.add("hidden");
+        el("historyModal").classList.remove("flex");
+      });
+
+      el("historyList").addEventListener("click", (e) => {
+        const fuBtn = e.target.closest("[data-followup-history]");
+        if (fuBtn) {
+          const item = history[Number(fuBtn.dataset.followupHistory)];
+          if (item) {
+            state = JSON.parse(JSON.stringify(item));
+            state.rxDate = todayISO();
+            state.rxNumber = `RX-2026-${String(history.length + 1).padStart(3, "0")}`;
+            state.followUpDate = addDaysISO(7);
+            state.medicines = state.medicines.map((m) => Object.assign({}, m, { id: medIdCounter++ }));
+            syncInputsFromState();
+            renderMedicineInputs();
+            renderPreviewSheet();
+            el("historyModal").classList.add("hidden");
+            el("historyModal").classList.remove("flex");
+            showToast(`Started follow-up Rx for ${item.patientName || "patient"}`);
+          }
+          return;
+        }
+        const loadBtn = e.target.closest("[data-load-history]");
+        if (loadBtn) {
+          const item = history[Number(loadBtn.dataset.loadHistory)];
+          if (item) {
+            state = JSON.parse(JSON.stringify(item));
+            state.medicines = state.medicines.map((m) => Object.assign({}, m, { id: medIdCounter++ }));
+            syncInputsFromState();
+            renderMedicineInputs();
+            renderPreviewSheet();
+            el("historyModal").classList.add("hidden");
+            el("historyModal").classList.remove("flex");
+            showToast("Loaded prescription from history");
+          }
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-history]");
+        if (delBtn) {
+          history.splice(Number(delBtn.dataset.delHistory), 1);
+          saveStorage(STORAGE_HISTORY_KEY, history);
+          updateHistoryBadge();
+          renderHistoryList(el("historySearch").value);
+        }
+      });
+
+      // Settings & Backup/Restore
+      el("btnSettings").addEventListener("click", () => {
+        el("cfgClinicName").value = clinic.clinicName;
+        el("cfgTagline").value = clinic.tagline;
+        el("cfgDoctorName").value = clinic.doctorName;
+        el("cfgDoctorQual").value = clinic.doctorQual;
+        el("cfgDoctorTitle").value = clinic.doctorTitle;
+        el("cfgPhone").value = clinic.phone;
+        el("cfgEmail").value = clinic.email;
+        el("cfgDoctorPin").value = clinic.doctorPin || "1994";
+        el("cfgAddress").value = clinic.address;
+        el("settingsModal").classList.remove("hidden");
+        el("settingsModal").classList.add("flex");
+      });
+      el("closeSettingsModal").addEventListener("click", () => {
+        el("settingsModal").classList.add("hidden");
+        el("settingsModal").classList.remove("flex");
+      });
+      el("btnSaveClinic").addEventListener("click", () => {
+        clinic = {
+          clinicName: el("cfgClinicName").value.trim() || DEFAULT_CLINIC.clinicName,
+          tagline: el("cfgTagline").value.trim() || DEFAULT_CLINIC.tagline,
+          doctorName: el("cfgDoctorName").value.trim() || DEFAULT_CLINIC.doctorName,
+          doctorQual: el("cfgDoctorQual").value.trim() || DEFAULT_CLINIC.doctorQual,
+          doctorTitle: el("cfgDoctorTitle").value.trim() || DEFAULT_CLINIC.doctorTitle,
+          phone: el("cfgPhone").value.trim() || DEFAULT_CLINIC.phone,
+          email: el("cfgEmail").value.trim() || DEFAULT_CLINIC.email,
+          doctorPin: el("cfgDoctorPin").value.trim() || DEFAULT_CLINIC.doctorPin,
+          address: el("cfgAddress").value.trim() || DEFAULT_CLINIC.address
+        };
+        saveStorage(STORAGE_CLINIC_KEY, clinic);
+        renderClinicDetails();
+        el("settingsModal").classList.add("hidden");
+        el("settingsModal").classList.remove("flex");
+        showToast("Clinic & PIN settings updated");
+      });
+      el("btnResetClinic").addEventListener("click", () => {
+        clinic = Object.assign({}, DEFAULT_CLINIC);
+        saveStorage(STORAGE_CLINIC_KEY, clinic);
+        renderClinicDetails();
+        el("settingsModal").classList.add("hidden");
+        el("settingsModal").classList.remove("flex");
+        showToast("Reset to default clinic details");
+      });
+
+      el("btnExportBackup").addEventListener("click", () => {
+        const payload = { clinic, history, bookings, exportedAt: new Date().toISOString() };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `divine-providence-backup-${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Backup JSON downloaded");
+      });
+
+      el("inputRestoreBackup").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.clinic) {
+              clinic = Object.assign({}, DEFAULT_CLINIC, parsed.clinic);
+              saveStorage(STORAGE_CLINIC_KEY, clinic);
+              renderClinicDetails();
+            }
+            if (Array.isArray(parsed.history)) {
+              history = parsed.history;
+              saveStorage(STORAGE_HISTORY_KEY, history);
+              updateHistoryBadge();
+            }
+            if (Array.isArray(parsed.bookings)) {
+              bookings = parsed.bookings;
+              saveStorage(STORAGE_BOOKINGS_KEY, bookings);
+              updateBookingsBadge();
+              renderBookingsList();
+            }
+            showToast("Clinic data restored from backup!");
+          } catch (err) {
+            showToast("Invalid backup file.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      el("tabEditor").addEventListener("click", () => {
+        el("editorPanel").classList.remove("hidden");
+        el("previewPanel").classList.add("hidden");
+        el("tabEditor").className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white transition";
+        el("tabPreview").className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+      el("tabPreview").addEventListener("click", () => {
+        el("editorPanel").classList.add("hidden");
+        el("previewPanel").classList.remove("hidden");
+        el("tabPreview").className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-900 text-white transition";
+        el("tabEditor").className = "flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+
+      // Init
+      syncInputsFromState();
+      renderClinicDetails();
+      renderMedicineInputs();
+      renderPreviewSheet();
+      updateHistoryBadge();
+      updateBookingsBadge();
+      if (window.lucide && window.lucide.createIcons) {
+        window.lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
